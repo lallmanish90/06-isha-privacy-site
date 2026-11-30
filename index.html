@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Isha — Privacy Policy</title>
+  <meta name="description" content="Privacy policy for Isha, the browser extension that sends a YouTube transcript into your own ChatGPT, Claude, or Gemini." />
+  <style>
+    :root { color-scheme: light dark; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: #1a1a1a;
+      background: #ffffff;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 56px 24px 96px; }
+    .brand { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: 20px; letter-spacing: -0.01em; }
+    .brand .spark { color: #f59e0b; }
+    h1 { font-size: 30px; line-height: 1.2; letter-spacing: -0.02em; margin: 28px 0 6px; }
+    h2 { font-size: 19px; margin: 34px 0 8px; letter-spacing: -0.01em; }
+    .meta { color: #6b7280; font-size: 14px; margin-bottom: 8px; }
+    p, li { color: #333; }
+    a { color: #4f46e5; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    ul { padding-left: 22px; }
+    li { margin: 6px 0; }
+    strong { color: #111; }
+    .lede { font-size: 17px; color: #444; }
+    hr { border: 0; border-top: 1px solid #ececec; margin: 40px 0; }
+    .foot { color: #6b7280; font-size: 14px; }
+    @media (prefers-color-scheme: dark) {
+      body { color: #e6e6e6; background: #0f0f10; }
+      p, li { color: #cfcfd2; }
+      strong { color: #fff; }
+      .lede { color: #c7c7cc; }
+      .meta, .foot { color: #9aa0aa; }
+      a { color: #8b8bf5; }
+      hr { border-top-color: #232327; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="brand"><span class="spark">✨</span> Isha</div>
+    <h1>Privacy Policy</h1>
+    <p class="meta"><strong>Effective date:</strong> 18 November 2026</p>
+    <p class="meta"><strong>Contact:</strong> <a href="mailto:algolab.manish@gmail.com">algolab.manish@gmail.com</a></p>
+    <p class="lede">Isha is a browser extension that sends a YouTube video's transcript to your chosen AI assistant: ChatGPT, Claude, or Gemini. This policy describes the extension and its Pro license service.</p>
+
+    <h2>The short version</h2>
+    <ul>
+      <li>Isha has no accounts, sign-in, email requirement, or password.</li>
+      <li>Transcripts are read from YouTube in your browser and sent only to your chosen AI assistant's tab. They are never uploaded to Isha's license service.</li>
+      <li>Settings, recent videos, the daily counter, and your license are kept in browser storage. Pro purchases use payment-related identifiers, not an Isha account.</li>
+      <li>Razorpay handles payments and card data. Isha does not store card details or sell your data.</li>
+    </ul>
+
+    <h2>What stays in your browser</h2>
+    <ul>
+      <li><strong>Settings:</strong> your chosen AI assistant, prompts, language, appearance, shortcuts, and similar preferences. These use Chrome's sync storage, so Chrome may sync them between your browsers if you enable browser sync. Isha does not send them to its license service.</li>
+      <li><strong>Saved presets:</strong> up to 20 custom preset names and prompt texts are kept in local extension storage under <code>customPresets</code>. The preset library is not synced or uploaded to Isha. Applying a preset copies its prompt into your active summary prompt in Chrome sync storage; that prompt is sent to your chosen AI when you summarize.</li>
+<li><strong>Recent videos:</strong> up to 30 recent summary entries, including video titles and links, the chosen AI assistant, dates, and conversation links when available. These stay in local extension storage and are not uploaded to Isha.</li>
+      <li><strong>Daily usage:</strong> the Free plan's daily summary count and date. This local counter enforces the daily limit; it is not sent to the license service.</li>
+      <li><strong>Pro license:</strong> your signed license code, including its license ID, plan, issue time, and paid-until time, plus the last license-refresh attempt time. The extension verifies the signature locally.</li>
+      <li><strong>Pending purchases:</strong> checkout IDs, claim tokens, selected plans, creation and polling times, retry counts, and any claim-problem flag. Claim tokens are stored locally in their original form so the extension can collect a paid license. Pending purchases are removed after a successful claim, an invalid or expired claim, or local expiry at 30 days; repeated invalid paid responses can also remove them.</li>
+      <li><strong>Short diagnostics:</strong> the last 5 transcript attempts (video id, timing, which method worked, result) and the last 10 error labels. They stay on your device and are only shared if you press Copy debug info and paste the text to support.</li>
+      <li><strong>Other local flags:</strong> onboarding and review-prompt preferences, a local summary counter used only for the review prompt, and diagnostic preferences. The bundled diagnostic log collector is disabled in the release code; enabling developer diagnostics in a modified build can save local diagnostic logs.</li>
+    </ul>
+
+    <h2>What the license service stores and why</h2>
+    <p>The license service keeps a purchase and license database to deliver Pro, recover pending purchases, extend paid time on renewal, and prevent duplicate payment fulfillment. It stores:</p>
+    <ul>
+      <li><strong>Checkout records:</strong> checkout ID, a SHA-256 hash of the claim token (not the original token), plan, amount, currency, test/live mode, Razorpay payment-link ID, associated license ID when available, checkout status, creation time, and last payment-status check time.</li>
+      <li><strong>Payment records:</strong> Razorpay payment ID, checkout ID, license ID, amount, currency, test/live mode, the issued license payload, and creation time. Razorpay order IDs may be checked in incoming payment evidence, but are not saved in the database.</li>
+      <li><strong>License records:</strong> license ID, plan, paid-until time, and creation/update times. Signed license payloads also include product, version, signing-key ID, and issue time.</li>
+      <li><strong>Webhook records:</strong> event ID, event type, received time, and processing outcome, so payment notifications can be handled safely without granting Pro twice.</li>
+    </ul>
+    <p>The service does not store your email address, name, card details, transcripts, video titles or links, recent-videos list, AI conversations, or daily summary count. It does not save raw payment-provider webhook bodies. Payment notifications can contain other fields supplied by Razorpay; the service selects only the payment evidence needed to verify a purchase and does not persist the remaining fields.</p>
+
+    <h2>What the extension sends to the license service</h2>
+    <ul>
+      <li><strong>When you start an upgrade or renewal:</strong> the selected monthly or annual plan, plus an existing valid license code if there is one, to create a checkout. The service returns a checkout ID, claim token, and Razorpay payment link.</li>
+      <li><strong>After you start checkout:</strong> the checkout ID and claim token, while polling for the paid license. Pending purchases can resume polling when you reopen the browser or use Isha, until claimed or expired.</li>
+      <li><strong>For license refresh:</strong> the stored valid license code, including an expired but authentic code, at most once every 24 hours during normal use. This retrieves renewed paid time, including purchases on another device. Restoring a code first verifies it locally.</li>
+    </ul>
+    <p>These requests do not include your transcript, video information, settings, or daily counter. Until the license service is configured, the extension shows “Pro checkout is coming soon.” and makes no license-service requests.</p>
+
+    <h2>Connection data and logs</h2>
+    <p>For the Free features, Isha keeps no server logs: they send nothing to an Isha server. Once Pro is live, the license service receives only the requests described above. It uses the connecting IP address, or a trusted proxy's forwarded address, for abuse limits. Its in-memory rate-limit windows last one minute; expired entries are pruned on later limited requests. Its application logs hold fixed lifecycle and failure labels, without request bodies, license codes, claim tokens, or payment-provider payloads.</p>
+    <p>The hosting platform's proxy may also keep standard connection logs that include IP addresses. Isha does not use any logs for analytics, advertising, or tracking.</p>
+
+    <h2>Other services you choose to use</h2>
+    <ul>
+      <li><strong>Your AI provider:</strong> when you ask Isha to summarise, your transcript and prompt go into your own ChatGPT, Claude, or Gemini tab and are submitted to OpenAI, Anthropic, or Google. That provider processes them under your account and its own privacy policy. Isha does not operate that AI service or store those conversations on its servers.</li>
+      <li><strong>Razorpay:</strong> processes Pro purchases on its payment page. Card data is handled by Razorpay only, not by the extension or license service. Isha sends the amount, currency, plan, checkout reference, and return URL to create a payment link; it does not supply a buyer email or name. Razorpay's own payment-page data handling is governed by its policy.</li>
+      <li><strong>Chrome/browser sync:</strong> may sync extension preferences if you enable it, under your browser's settings and policies. Licenses, pending checkout tokens, usage counts, and recent videos use local extension storage.</li>
+    </ul>
+    <p>Isha does not sell your data, collect health or location data, upload browsing history, or use advertising or cross-site tracking SDKs. The recent-videos list described above stays local.</p>
+
+    <h2>Why Isha asks for permissions</h2>
+    <ul>
+      <li><strong>YouTube access:</strong> read the transcript of the video you choose.</li>
+      <li><strong>ChatGPT, Claude, and Gemini access:</strong> deliver your transcript and prompt to your selected AI tab.</li>
+      <li><strong>Storage:</strong> keep preferences, recent videos, the daily counter, license, and pending purchase information.</li>
+      <li><strong>Tabs and scripting:</strong> find or open your AI tab and the Isha settings page, deliver the transcript to your AI tab, re-attach the Isha button to open YouTube tabs after you install or update Isha, and check that the current tab is a YouTube video when you use the keyboard shortcut. Tab addresses are used only to find these tabs, to check that the current tab is a YouTube video, and to save your AI conversation link in your local recent-videos list. They are never sent anywhere.</li>
+      <li><strong>License service, when Pro is live:</strong> the extension contacts it to create checkouts, claim paid licenses, and refresh paid time. This needs no extra browser permission and gives it no access to your browsing history or transcripts.</li>
+    </ul>
+
+    <h2>Retention, removal, and contact</h2>
+    <p>You can remove a license from this device in Isha settings. Removing the extension clears its local extension storage; browser-synced preferences are also subject to your browser's sync controls. Keep a separate copy of your license code if you want to restore Pro on a new installation. Removing a local license does not delete purchase records from the license service.</p>
+    <p>The service has no automatic deletion schedule for checkout, payment, license, or webhook records. The 30-day claim window limits claiming; it does not automatically delete server records. For access or deletion requests, contact <strong><a href="mailto:algolab.manish@gmail.com">algolab.manish@gmail.com</a></strong> with a checkout, payment, or license ID so the relevant record can be located. Do not send card details or a claim token. AI-provider and Razorpay records are managed by those providers.</p>
+
+    <h2>Changes</h2>
+    <p><strong>What changed in 2.0.2:</strong> Isha accounts and sign-in were removed. Pro now uses a signed offline license, with checkout and restoration inside the extension.</p>
+    <p>We will update the effective date when this policy changes.</p>
+
+    <hr />
+    <h2>Contact</h2>
+    <p class="foot">Questions or requests: <strong><a href="mailto:algolab.manish@gmail.com">algolab.manish@gmail.com</a></strong>.</p>
+  </main>
+</body>
+</html>
